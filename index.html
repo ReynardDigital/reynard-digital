@@ -3,118 +3,816 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reynard Digital - Coming Soon</title>
+    <meta name="description" content="SayIt - Professional workplace communication assistant for boundaries, emergencies, and disability accommodations. Communicate with confidence.">
+    <title>SayIt - Professional Workplace Communication & Rights</title>
     <style>
         :root {
-            --primary: #2a4359;
-            --secondary: #FF7F50;
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
             --light: #f8fafc;
-            --dark: #101c26;
+            --gray: #64748b;
+            --dark: #0f172a;
+            --text: #334155;
         }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--primary);
-            background-color: var(--light);
+
+        * {
             margin: 0;
             padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
+            box-sizing: border-box;
         }
-        
-        header {
-            background: linear-gradient(to right, var(--primary), #5C7A94);
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #ffffff;
+        }
+
+        /* Header & Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: white;
-            padding: 2rem;
+            padding: 2rem 1rem;
             text-align: center;
+            position: relative;
+            overflow: hidden;
         }
-        
-        main {
-            max-width: 800px;
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h60v60H0z" fill="none"/><path d="M30 0L0 30l30 30 30-30L30 0z" fill="%23ffffff" opacity="0.03"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 2rem;
-            flex: 1;
+            position: relative;
+            z-index: 1;
+            padding: 2rem 0;
         }
-        
-        h1 {
-            font-weight: 300;
+
+        .logo {
             font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        h2 {
-            font-weight: 300;
-            color: #5C7A94;
-            margin-top: 0;
-        }
-        
-        .coming-soon {
-            text-align: center;
-            margin: 3rem 0;
-        }
-        
-        .coming-soon h2 {
-            font-size: 2rem;
+            font-weight: 700;
             margin-bottom: 1rem;
+            letter-spacing: -0.5px;
         }
-        
+
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
         .btn {
             display: inline-block;
-            background-color: var(--secondary);
-            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
             text-decoration: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 4px;
-            font-weight: 500;
-            margin-top: 1rem;
-            transition: background-color 0.2s;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
         }
-        
-        .btn:hover {
-            background-color: #E65D2E;
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
         }
-        
-        .resources {
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Problem Statement */
+        .problem-section {
+            background-color: var(--light);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .problem-section h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .problem-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .problem-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-item h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 4rem 1rem;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
             margin-top: 3rem;
         }
-        
+
+        .feature-card {
+            background: linear-gradient(to bottom, var(--light), white);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .feature-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text);
+        }
+
+        .feature-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .feature-highlight {
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+
+        .feature-highlight::after {
+            content: '⭐ NEW';
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Use Cases */
+        .use-cases-section {
+            padding: 4rem 1rem;
+            background: var(--light);
+        }
+
+        .use-case {
+            background: white;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .use-case h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .use-case-steps {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .use-case-steps li {
+            padding: 0.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text);
+        }
+
+        .use-case-steps li::before {
+            content: '→';
+            position: absolute;
+            left: 0.5rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Why It Works */
+        .why-section {
+            padding: 4rem 1rem;
+            background: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light);
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Pricing Preview */
+        .pricing-section {
+            padding: 4rem 1rem;
+            background: var(--light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(37,99,235,0.2);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .email-signup {
+            max-width: 500px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .email-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .email-input:focus {
+            outline: 2px solid var(--accent);
+        }
+
+        /* Footer */
         footer {
             background-color: var(--dark);
             color: white;
+            padding: 2rem 1rem;
             text-align: center;
-            padding: 1rem;
-            margin-top: auto;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .email-signup {
+                flex-direction: column;
+            }
+
+            .email-input {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Reynard Digital</h1>
-        <h2>Workflow Automation & Data Analysis Systems</h2>
-    </header>
-    
-    <main>
-        <div class="coming-soon">
-            <h2>Coming Soon</h2>
-            <p>We're building something innovative at the intersection of legal expertise and technological advancement.</p>
-            <p>Our full site is under construction, but you can connect with us in the meantime.</p>
-            <a href="mailto:hello@reynarddigital.com" class="btn">Contact Us</a>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="logo">SayIt</h1>
+            <p class="tagline">Professional Workplace Communication & Rights</p>
+            <p class="subtitle">Navigate difficult workplace moments with confidence. From setting boundaries and handling emergencies to requesting disability accommodations—communicate clearly without over-explaining or feeling lost.</p>
+            <div class="cta-container">
+                <a href="#signup" class="btn btn-primary">Join the Waitlist</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
         </div>
-        
-        <div class="resources">
-            <h3>Resources</h3>
-            <p>While we're working on our full site, here are some resources you might find useful:</p>
-            <ul>
-                <li><a href="files/Fort_Mason_Night_Market_2025.ics">Fort Mason Night Market 2025 Calendar (ICS)</a></li>
-                <!-- Add more resource links as needed -->
-            </ul>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <h2>You Shouldn't Need to Overthink These Moments</h2>
+            <div class="problem-grid">
+                <div class="problem-item">
+                    <div class="problem-icon">😰</div>
+                    <h3>Calling in Sick</h3>
+                    <p>Anxiety over how much to explain, who to tell, and how to say it professionally</p>
+                </div>
+                <div class="problem-item">
+                    <div class="problem-icon">🚫</div>
+                    <h3>Setting Boundaries</h3>
+                    <p>Struggling to say no to overtime or after-hours requests without guilt</p>
+                </div>
+                <div class="problem-item">
+                    <div class="problem-icon">♿</div>
+                    <h3>Requesting Accommodations</h3>
+                    <p>Not knowing what you can ask for or how to navigate the formal process</p>
+                </div>
+                <div class="problem-item">
+                    <div class="problem-icon">🔄</div>
+                    <h3>Staying Consistent</h3>
+                    <p>Worrying about contradicting yourself or forgetting what you've already said</p>
+                </div>
+            </div>
         </div>
-    </main>
-    
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Everything You Need to Communicate with Confidence</h2>
+                <p>Professional templates, smart tracking, and expert guidance—all in one place</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>One-Tap Emergency Alerts</h3>
+                    <p>When life happens, communicate instantly and professionally.</p>
+                    <ul>
+                        <li>Pre-configured contact groups (manager, team, HR)</li>
+                        <li>Templates for illness, emergencies, mental health days</li>
+                        <li>Smart timing suggestions</li>
+                        <li>Auto-follow-up reminders</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Boundary Response Library</h3>
+                    <p>Say no to overwork without apologizing or burning bridges.</p>
+                    <ul>
+                        <li>Declining overtime & weekend work</li>
+                        <li>"Leaving on time" scripts</li>
+                        <li>PTO protection responses</li>
+                        <li>Tone controls (apologetic → firm)</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 3 - Highlighted -->
+                <div class="feature-card feature-highlight">
+                    <div class="feature-icon">♿</div>
+                    <h3>Reasonable Accommodations Hub</h3>
+                    <p>Navigate disability accommodations with clarity and confidence.</p>
+                    <ul>
+                        <li>Searchable accommodation database</li>
+                        <li>Formal request builder with templates</li>
+                        <li>Request tracker with deadline reminders</li>
+                        <li>Interactive process manager</li>
+                        <li>Know your rights resources</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Communication History Tracker</h3>
+                    <p>Never contradict yourself or forget what you've said.</p>
+                    <ul>
+                        <li>Unified log of all workplace communications</li>
+                        <li>Pattern alerts and reminders</li>
+                        <li>Consistency checking</li>
+                        <li>Encrypted, private storage</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Context-Aware Suggestions</h3>
+                    <p>Get the right message for the right moment.</p>
+                    <ul>
+                        <li>Time/recipient awareness</li>
+                        <li>Urgency detection</li>
+                        <li>"This can wait" reminders</li>
+                        <li>Workplace culture adjustments</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>Your communications and accommodations stay completely private.</p>
+                    <ul>
+                        <li>End-to-end encryption</li>
+                        <li>No medical records stored</li>
+                        <li>Optional offline mode</li>
+                        <li>You control your data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="use-cases-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Real Scenarios, Real Solutions</h2>
+                <p>See how SayIt helps in everyday workplace situations</p>
+            </div>
+
+            <div class="use-case">
+                <h4>Scenario 1: First-time Accommodation Request</h4>
+                <p><strong>Sarah</strong> has ADHD and needs a flexible schedule to manage her productivity peaks.</p>
+                <ol class="use-case-steps">
+                    <li>Opens Accommodation Explorer → searches "flexible schedule"</li>
+                    <li>Sees examples of similar approved accommodations</li>
+                    <li>Uses Request Builder to draft formal letter to HR</li>
+                    <li>Sends request and logs it in tracker</li>
+                    <li>Gets reminder to follow up after 7 days</li>
+                    <li>Uses Interactive Process templates for HR discussion</li>
+                </ol>
+            </div>
+
+            <div class="use-case">
+                <h4>Scenario 2: Emergency Absence</h4>
+                <p><strong>Marcus</strong> wakes up with severe flu symptoms and needs to notify his team quickly.</p>
+                <ol class="use-case-steps">
+                    <li>Opens SayIt → selects "One-Tap Emergency Alert"</li>
+                    <li>Chooses "Illness" template</li>
+                    <li>Taps to send to pre-configured contacts (manager + team)</li>
+                    <li>Gets auto-reminder to send return update</li>
+                    <li>Entire process takes 30 seconds</li>
+                </ol>
+            </div>
+
+            <div class="use-case">
+                <h4>Scenario 3: Protecting Boundaries</h4>
+                <p><strong>Jen</strong> receives a request to work this weekend for the third time this month.</p>
+                <ol class="use-case-steps">
+                    <li>Opens Boundary Library → "Declining weekend work"</li>
+                    <li>Adjusts tone slider to "Firm but professional"</li>
+                    <li>Reviews template: "I'm not available this weekend..."</li>
+                    <li>Sends response, logs interaction</li>
+                    <li>App notes: "3rd weekend request this month—consider discussing workload with manager"</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why It Works Section -->
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why SayIt Works</h2>
+                <p>Built for the modern workforce facing unprecedented challenges</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">61M</span>
+                    <p class="stat-label">Adults in the US have a disability (CDC)</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">76%</span>
+                    <p class="stat-label">Of workers report burnout (Gallup)</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">68%</span>
+                    <p class="stat-label">Say they struggle with work-life boundaries</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">90%</span>
+                    <p class="stat-label">Don't know what accommodations they can request</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text);">
+                    SayIt isn't about making excuses—it's about <strong>communicating with clarity, protecting your rights, and maintaining professional boundaries</strong> in an era where the line between work and life has never been more blurred. Whether you're navigating disability accommodations, setting boundaries, or handling life's emergencies, SayIt gives you the language and tools to advocate for yourself professionally.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Preview Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Choose the plan that works for you</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0</div>
+                    <p class="price-period">Forever</p>
+                    <ul class="pricing-features">
+                        <li>Basic emergency templates</li>
+                        <li>5 boundary response templates</li>
+                        <li>Communication tracker (30 days)</li>
+                        <li>Accommodation explorer</li>
+                    </ul>
+                    <a href="#signup" class="btn btn-secondary" style="margin-top: 1rem;">Get Started</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>Professional</h3>
+                    <div class="price">$6.99<span class="price-period">/month</span></div>
+                    <p style="color: var(--gray); margin-top: -0.5rem;">or $69/year (save 17%)</p>
+                    <ul class="pricing-features">
+                        <li>Unlimited templates & customization</li>
+                        <li>Full accommodation hub & tracker</li>
+                        <li>Request builder with legal guidance</li>
+                        <li>Unlimited communication history</li>
+                        <li>Tone & firmness controls</li>
+                        <li>Rehearsal mode with AI feedback</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <a href="#signup" class="btn btn-primary" style="margin-top: 1rem;">Join Waitlist</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <p class="price-period">Contact for pricing</p>
+                    <ul class="pricing-features">
+                        <li>Everything in Professional</li>
+                        <li>Team admin dashboard</li>
+                        <li>Slack/Teams integration</li>
+                        <li>Usage analytics</li>
+                        <li>Custom templates for your org</li>
+                        <li>Dedicated account manager</li>
+                        <li>SSO & advanced security</li>
+                    </ul>
+                    <a href="#signup" class="btn btn-secondary" style="margin-top: 1rem;">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="signup">
+        <div class="container">
+            <h2>Ready to Communicate with Confidence?</h2>
+            <p>Join the waitlist and be the first to know when SayIt launches.</p>
+
+            <form class="email-signup" action="#" method="POST" onsubmit="event.preventDefault(); alert('Thank you for your interest! We will contact you at: ' + document.getElementById('email').value); return false;">
+                <input type="email" id="email" class="email-input" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Join Waitlist</button>
+            </form>
+
+            <p style="margin-top: 2rem; opacity: 0.9; font-size: 0.95rem;">
+                No spam, ever. Just updates on launch and early access opportunities.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
-        &copy; 2025 Reynard Digital. All rights reserved.
+        <div class="container">
+            <p>&copy; 2025 SayIt by Reynard Digital. All rights reserved.</p>
+            <p style="margin-top: 1rem;">
+                <a href="mailto:hello@reynarddigital.com">Contact Us</a> |
+                <a href="#privacy">Privacy Policy</a> |
+                <a href="#terms">Terms of Service</a>
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                SayIt provides educational resources and templates. Not a substitute for legal advice.
+            </p>
+        </div>
     </footer>
 </body>
 </html>
